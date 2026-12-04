@@ -3,20 +3,21 @@ Early Sepsis Risk Prediction: local web app with the REAL thesis model
 
 What it does
   * Loads the trained S2 XGBoost model (MIMIC-IV, 26 variables, 234 window features, 6 h horizon).
-  * Tab "Enter measurements": you type values now and 6 h ago; the app builds the 24 h window
+  * Tab "Enter values": you type values now and 6 h ago; the app builds the 24 h window
     features, runs the model and explains the prediction with exact TreeSHAP (XGBoost pred_contribs).
-  * Tab "Real test patients": real held-out test patients saved by M18. Shows the risk curve over
-    the ICU stay, the true sepsis onset, and the SHAP explanation for any hour.
+  * Tab "Test patient": held-out test patients saved by the demo-pack notebook. Shows the risk at a
+    chosen ICU hour, the actual outcome, and the SHAP explanation for that hour.
   * Risk levels use the thesis thresholds stored in the pack (moderate and alarm).
 
 1. Get the model files (once)
-  Unzip m18_output.zip from your M18 Kaggle run. Copy
-      m18/demo_pack/s2_xgb_h6.json
-      m18/demo_pack/demo_patients.joblib
-  into the demo_pack folder of this project.
+  Run notebooks/06_label_checks_and_final/m18g_demo_pack.ipynb on Kaggle and download its
+  demo_pack.zip. Copy
+      demo_pack/s2_xgb_h6.json
+      demo_pack/demo_patients.joblib
+  into the web_app/demo_pack folder of this project. Never commit or share these two files.
 
 2. Open in PyCharm
-  File > Open > select the sepsis_web folder.
+  File > Open > select the web_app folder.
   If PyCharm asks for an interpreter, create a virtual environment (Python 3.10 or newer).
 
 3. Install the libraries (once), in the PyCharm Terminal:

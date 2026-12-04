@@ -63,7 +63,7 @@ def lane(_y, title, color, light, head, cards, exc):
     final_cols = ("#7fd1b0", "#1b7a57")
     B = []
     add = B.append
-    CH, EX_OFF, ROWH = 140, 156, 322
+    CH, EX_OFF, ROWH, TOP = 140, 156, 276, 26
     H = 54 + 2 * ROWH + 26
     add(rrect(6, 6, W - 12, H - 12, 16, light, color, 1.4, opacity=0.6))
     add(f'<path d="M6,22 a16,16 0 0 1 16,-16 h{W - 44} a16,16 0 0 1 16,16 v14 h-{W - 12} Z" fill="{color}"/>')
@@ -74,19 +74,18 @@ def lane(_y, title, color, light, head, cards, exc):
         for j in range(4):
             i = r * 4 + j
             x = cx(j)
-            add(icon(i, x, y0, final_cols))
-            add(text(x + CW / 2, y0 + 60, STEPS[i], 13, weight="bold"))
+            add(text(x + CW / 2, y0 + 14, STEPS[i], 13, weight="bold"))
             hd, ls = cards[i]
-            add(card(x, y0 + 72, CH, hd, ls, color))
+            add(card(x, y0 + TOP, CH, hd, ls, color))
             if i in exd:
-                add(excl(x, y0 + 72 + CH + 16, *exd[i]))
+                add(excl(x, y0 + TOP + CH + 16, *exd[i]))
             if j < 3:
-                add(arrow(x + CW + 3, y0 + 72 + CH / 2, x + CW + GAP - 3, y0 + 72 + CH / 2, "#555", 1.6, 7))
+                add(arrow(x + CW + 3, y0 + TOP + CH / 2, x + CW + GAP - 3, y0 + TOP + CH / 2, "#555", 1.4, 7))
     # return connector from step 4 to step 5
-    yc = 54 + ROWH - 13
+    yc = 54 + ROWH - 12
     xr = cx(3) + CW + 10
-    add(path_arrow(f"M{cx(3) + CW + 3},{54 + 72 + CH / 2} H{xr} V{yc} H{X0 - 8} V{54 + ROWH + 72 + CH / 2} H{X0 - 2}",
-                   "#555", 1.6, end=((X0 - 1, 54 + ROWH + 72 + CH / 2), (X0 - 10, 54 + ROWH + 72 + CH / 2))))
+    add(path_arrow(f"M{cx(3) + CW + 3},{54 + TOP + CH / 2} H{xr} V{yc} H{X0 - 8} V{54 + ROWH + TOP + CH / 2} H{X0 - 2}",
+                   "#555", 1.4, end=((X0 - 1, 54 + ROWH + TOP + CH / 2), (X0 - 10, 54 + ROWH + TOP + CH / 2))))
     ly = H - 18
     add(rrect(40, ly - 11, 14, 12, 3, "#fdeceb", "#d9534f", 1.2)); add(text(60, ly, "excluded / removed", 12, anchor="start"))
     add(rrect(185, ly - 11, 14, 12, 3, "#f1eefa", "#7a6bb5", 1.2, dash="3 2")); add(text(205, ly, "check / note", 12, anchor="start"))
