@@ -1,0 +1,17 @@
+lane(392, "B.  eICU-CRD v2.0: antibiotic-based Sepsis-3 label (settings S3 and S4)", "#b06a1c", "#fcf2e6", "#b06a1c", [
+    ("eICU-CRD v2.0", ["208 US hospitals,", "2014 to 2015", "", "**200,859", "**unit stays", "__6 source tables"]),
+    ("Selection", ["adults (age ≥ 18)", "unit stay ≥ 24 h", "", "!!132,611 stays", "__(66.0% of stays)"]),
+    ("Antibiotic rule", ["≥ 2 antibiotic", "orders, no culture", "requirement", "", "!!20.5% of stays",
+                         "__suspected"]),
+    ("SOFA Δ ≥ 2", ["above lowest", "pre-suspicion", "value", "", "!!18,871 septic", "__(14.2%)"]),
+    ("7 vitals", ["HR, SBP, DBP, MAP,", "RR, SpO₂, temp.", "median per hour", "", "invasive BP first,",
+                  "cuff as fallback"]),
+    ("QC and split", ["!!127,803 stays", "18,426 septic", "(14.4%)", "", "train / val / test", "by patient"]),
+    ("Windows", ["from ICU hour 5,", "24 h look-back,", "no extra gap", "before onset;", "3/6/12/24 h", "**63 features"]),
+    ("Final cohort", ["!!115,407 stays", "6,030 septic (5.2%)", "", "**about 8.5 M", "**windows"]),
+], [(1, ["Excluded 68,248", "age < 18 or", "stay < 24 h"], "x"),
+    (2, ["Why no culture?", "cultures recorded", "for 2,665 stays only"], "c"),
+    (4, ["Missingness", "temperature absent", "in 91.2% of hours"], "c"),
+    (5, ["Excluded 4,808", "gap > 12 h or", "> 50% empty hours"], "x"),
+    (6, ["No window: 12,396", "septic stays,", "onset ≤ hour 5"], "x")])
+

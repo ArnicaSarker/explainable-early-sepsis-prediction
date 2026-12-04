@@ -1,0 +1,2 @@
+Put s2_xgb_h6.json and demo_patients.joblib here (from notebooks/06_label_checks_and_final/m18g_demo_pack.ipynb).
+These files are derived from MIMIC-IV: keep them private and never commit them (.gitignore excludes them).

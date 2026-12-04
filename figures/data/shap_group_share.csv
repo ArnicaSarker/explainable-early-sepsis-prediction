@@ -1,0 +1,37 @@
+model,group,share
+primary 3 h,SOFA cardiovascular,0.04161403328180313
+primary 3 h,SOFA cns,0.12079142779111862
+primary 3 h,SOFA coagulation,0.0709158331155777
+primary 3 h,SOFA liver,0.03179206699132919
+primary 3 h,SOFA renal,0.13091930747032166
+primary 3 h,SOFA respiration,0.08469539880752563
+primary 3 h,other lab,0.28240400552749634
+primary 3 h,vital (not SOFA),0.23686785995960236
+primary 6 h,SOFA cardiovascular,0.03641897439956665
+primary 6 h,SOFA cns,0.11338786035776138
+primary 6 h,SOFA coagulation,0.07577253878116608
+primary 6 h,SOFA liver,0.03517454117536545
+primary 6 h,SOFA renal,0.12890732288360596
+primary 6 h,SOFA respiration,0.0893474817276001
+primary 6 h,other lab,0.28566187620162964
+primary 6 h,vital (not SOFA),0.23532940447330475
+primary 12 h,SOFA cardiovascular,0.030728008598089218
+primary 12 h,SOFA cns,0.10766476392745972
+primary 12 h,SOFA coagulation,0.07276055961847305
+primary 12 h,SOFA liver,0.0368611142039299
+primary 12 h,SOFA renal,0.13470762968063354
+primary 12 h,SOFA respiration,0.08038143813610077
+primary 12 h,other lab,0.304189532995224
+primary 12 h,vital (not SOFA),0.2327069640159607
+primary 24 h,SOFA cardiovascular,0.02955537475645542
+primary 24 h,SOFA cns,0.12080980092287064
+primary 24 h,SOFA coagulation,0.06012104079127312
+primary 24 h,SOFA liver,0.040164727717638016
+primary 24 h,SOFA renal,0.1267968863248825
+primary 24 h,SOFA respiration,0.0801682323217392
+primary 24 h,other lab,0.308742493391037
+primary 24 h,vital (not SOFA),0.2336413413286209
+no SOFA 6 h,other lab,0.5991796255111694
+no SOFA 6 h,vital (not SOFA),0.40082043409347534
+no SOFA values-only 6 h,other lab,0.5730537176132202
+no SOFA values-only 6 h,vital (not SOFA),0.4269462823867798

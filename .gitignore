@@ -1,0 +1,30 @@
+# ---- never commit data, models or outputs (PhysioNet data use agreement) ----
+*.csv
+!figures/data/*.csv
+*.parquet
+*.feather
+*.npz
+*.npy
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.h5
+*.zip
+web_app/demo_pack/*.json
+web_app/demo_pack/*.joblib
+**/output/
+**/outputs/
+mimic*/
+eicu*/
+physionet*/
+
+# ---- Python / editors ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store

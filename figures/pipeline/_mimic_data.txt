@@ -1,0 +1,21 @@
+lane(118, "A.  MIMIC-IV v3.1: Seymour Sepsis-3 label (settings S1 and S2)", "#2a5d9f", "#eaf1fa", "#2a5d9f", [
+    ("MIMIC-IV v3.1", ["Beth Israel Deaconess,", "Boston, 2008 to 2022", "", "**364,627 patients", "**94,458 ICU stays",
+                       "__hosp + icu modules"]),
+    ("Selection", ["adults (age ≥ 18)", "ICU stay ≥ 24 h", "", "!!74,829 stays", "__(79.2% of stays)"]),
+    ("Seymour rule", ["antibiotic + body-", "fluid culture, 72 h", "before to 24 h after", "", "!!44,103 stays",
+                      "__swabs excluded"]),
+    ("SOFA Δ ≥ 2", ["from baseline at", "window start,", "−48 h to +24 h", "", "!!23,508 septic",
+                             "__(31.4%)"]),
+    ("26 variables", ["7 vitals, 3 GCS,", "FiO\u2082, urine, 14 labs", "median per hour", "__(urine summed)", "**7.73 M patient-hours"]),
+    ("QC and split", ["!!74,208 stays", "23,349 septic", "(31.5%)", "", "70 / 15 / 15", "by patient"]),
+    ("Windows", ["from ICU hour 5,", "24 h look-back,", "stop 2 h before", "onset; 3/6/12/24 h", "",
+                 "**63 / 234 features"]),
+    ("Final cohort", ["!!56,513 stays", "5,654 septic (10.0%)", "", "**4.15 M windows", "test: 8,454 stays,",
+                      "622,063 windows"]),
+], [(1, ["Excluded 19,629", "age < 18 or", "stay < 24 h"], "x"),
+    (3, ["Check", "official code 36.5%", "agreement κ = 0.83"], "c"),
+    (4, ["Removed 51,732", "implausible values", "(range limits)"], "x"),
+    (5, ["Excluded 621", "coverage < 50%", "or gap > 12 h"], "x"),
+    (6, ["No window: 17,695", "septic stays,", "onset before hour 7"], "x"),
+    (7, ["Harmonized label", "≥ 2 antibiotic orders", "6,735 septic stays", "used for S4"], "n")])
+

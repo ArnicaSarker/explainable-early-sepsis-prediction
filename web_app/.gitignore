@@ -1,0 +1,3 @@
+demo_pack/*.json
+demo_pack/*.joblib
+__pycache__/

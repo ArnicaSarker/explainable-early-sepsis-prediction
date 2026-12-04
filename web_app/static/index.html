@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Early Sepsis Risk Prediction</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="title">
+  <h1>Early Sepsis Risk Prediction</h1>
+  <p>Sepsis onset in the next 6 hours with explainable AI</p>
+</header>
+
+<main class="layout">
+
+  <!-- ===================== LEFT: INPUT ===================== -->
+  <section class="panel">
+    <div class="row toggle-row">
+      <span class="row-label">Input</span>
+      <div class="toggle">
+        <button class="tab active" data-tab="manual">Enter values</button>
+        <button class="tab" data-tab="patients">Test patient</button>
+      </div>
+    </div>
+
+    <!-- manual entry -->
+    <div id="manualCard">
+      <div class="row presets">
+        <span class="row-label">Example</span>
+        <div class="toggle">
+          <button class="chip" data-preset="stable">Stable</button>
+          <button class="chip" data-preset="watch">Early warning</button>
+          <button class="chip" data-preset="high">High risk</button>
+        </div>
+      </div>
+      <form id="patientForm" autocomplete="off">
+        <div class="table-wrap">
+          <table class="entry">
+            <thead><tr><th>Variable</th><th>Unit</th><th>Now</th><th>6 h ago</th></tr></thead>
+            <tbody id="entryRows"></tbody>
+          </table>
+        </div>
+        <div class="timing">
+          <label>Hours in ICU<input type="number" name="icu_hour" min="5" max="720" step="1" value="24" required></label>
+          <label>Hours since blood test<input type="number" name="lab_hours" min="0" max="24" step="1" value="6" required></label>
+          <label>Hours since lactate<input type="number" name="lactate_since" min="0" max="24" step="1" value="6" required></label>
+        </div>
+        <div class="buttons">
+          <button type="button" class="btn light" id="resetBtn">Clear</button>
+          <button type="submit" class="btn main" id="predictBtn">Predict</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- test patients -->
+    <div id="patientsCard" class="hidden">
+      <div class="row">
+        <span class="row-label">Patient</span>
+        <select id="patientSelect"></select>
+      </div>
+      <div class="box">
+        <div class="box-head"><span>Risk over the ICU stay</span><span class="muted" id="hourOut"></span></div>
+        <div id="curve" class="curve"></div>
+        <input type="range" id="hourSlider" min="0" max="1" step="1" value="0">
+      </div>
+      <div class="buttons"><button class="btn main wide" id="explainBtn">Predict</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== RIGHT: OUTPUT ===================== -->
+  <section class="right">
+    <div class="box" id="outputCard">
+      <div class="box-head"><span>1. Result</span></div>
+
+      <div id="emptyState" class="empty">Enter values or choose a test patient, then press <b>Predict</b>.</div>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <ol id="steps">
+          <li>Building the 24 h window</li>
+          <li>Computing features</li>
+          <li>Running XGBoost</li>
+          <li>Computing SHAP</li>
+        </ol>
+      </div>
+
+      <div id="errorBox" class="errorbox hidden"></div>
+
+      <div id="result" class="hidden">
+        <div class="verdict">
+          <div class="big"><span id="levelBadge">Low risk</span> <span class="pill" id="gaugeValue">0%</span></div>
+          <div class="sub" id="levelText">probability of sepsis in the next 6 hours</div>
+        </div>
+        <div class="scale">
+          <div class="seg low">Low <small id="thrLow"></small></div>
+          <div class="seg mod">Moderate <small id="thrMod"></small></div>
+          <div class="seg high">High <small id="thrHigh"></small></div>
+        </div>
+        <table class="facts">
+          <tr><th>Model</th><th>Input</th><th id="factLabel">ICU hour</th></tr>
+          <tr><td>XGBoost (S2)</td><td>234 features</td><td id="factValue">-</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="box" id="xaiBox">
+      <div class="box-head"><span>2. Explanation (SHAP)</span>
+        <span class="legend"><i class="up"></i>raises <i class="down"></i>lowers</span></div>
+      <div id="xaiEmpty" class="empty small">The top five reasons appear here.</div>
+      <div id="waterfall" class="waterfall"></div>
+      <p id="oneLine" class="oneline hidden"></p>
+    </div>
+  </section>
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
